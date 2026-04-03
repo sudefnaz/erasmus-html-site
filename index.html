@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Engineering Nomad | Erasmus Europe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root {
+    --primary: #007BFF;
+    --dark: #1a1a1a;
+    --light: #f9f9f9;
+    --shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+    transition: 0.3s;
+}
+body.dark { background: #121212; color: #e0e0e0; }
+body.dark header { background: #1e1e1e; }
+body.dark .cat-card, body.dark .city-card { background: #1e1e1e; color: #eee; }
+body.dark .modal, body.dark .modal-box { background: #121212; color: #eee; }
+body.dark .section-light { background: #1a1a1a; }
+
+/* --- HEADER --- */
+header {
+    background: white;
+    padding: 1rem 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+.logo { font-weight: 700; font-size: 1.4rem; letter-spacing: 1px; }
+.logo span { color: var(--primary); }
+nav { display: flex; align-items: center; }
+nav a { text-decoration: none; color: inherit; margin-left: 25px; font-weight: 500; transition: 0.3s; }
+nav a:hover { color: var(--primary); }
+.mode-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: 20px;
+    font-weight: 600;
+}
+
+/* --- HERO --- */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 55vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+}
+.hero h1 { font-size: 3.5rem; margin: 0; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+.hero p { font-size: 1.2rem; max-width: 700px; margin-top: 15px; opacity: 0.9; }
+
+/* --- SECTIONS --- */
+.container { padding: 80px 10%; }
+.section-light { background: #fff; }
+.section-title { font-size: 2.2rem; margin-bottom: 40px; position: relative; display: inline-block; }
+.section-title::after {
+    content: '';
+    width: 50%;
+    height: 4px;
+    background: var(--primary);
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+}
+
+/* --- CATEGORY CARDS --- */
+.category-grid, .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+.cat-card, .card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.cat-card:hover, .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+.cat-card h3, .card h3 { color: var(--primary); margin-top: 0; }
+
+/* --- CITY CARDS --- */
+.city-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.city-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: 0.4s;
+    position: relative;
+}
+.city-card img { width: 100%; height: 250px; object-fit: cover; transition: 0.5s; }
+.city-card:hover img { transform: scale(1.05); opacity: 0.7; cursor: pointer; }
+img.right { float: right; margin-left: 20px; margin-bottom: 20px; }
+img.right:hover { opacity: 0.7; cursor: pointer; }
+.city-info { padding: 25px; }
+.city-info h3 { margin: 0; font-size: 1.5rem; }
+.stars { color: gold; margin: 10px 0; font-size: 1rem; }
+.city-tag { display: inline-block; background: rgba(0,123,255,0.1); color: var(--primary); padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 600; }
+
+/* --- MODAL --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+.modal.active { display: flex; }
+.modal-box {
+    background: white;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 20px;
+    position: relative;
+}
+.close-modal { position: fixed; top: 30px; right: 50px; font-size: 3rem; cursor: pointer; line-height: 1; z-index: 2100; }
+.modal-header-img { width: 100%; height: 400px; object-fit: cover; border-radius: 30px; margin-bottom: 40px; box-shadow: var(--shadow); }
+.guide-section { margin-bottom: 45px; }
+.guide-section h3 { font-size: 1.6rem; color: var(--primary); border-bottom: 2px solid rgba(0,123,255,0.1); padding-bottom: 10px; margin-bottom: 15px; }
+.guide-section p { font-size: 1.1rem; color: #444; text-align: justify; line-height: 1.8; }
+body.dark .guide-section p { color: #ccc; }
+
+/* --- FOOTER --- */
+footer { background: var(--dark); color: white; padding: 60px 10%; text-align: center; }
+
+/* --- MODAL NAV --- */
+.nav-left, .nav-right {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    color: var(--primary);
+    cursor: pointer;
+    z-index: 2200;
+    user-select: none;
+    transition: 0.2s;
+}
+.nav-left { left: 30px; }
+.nav-right { right: 30px; }
+.nav-left:hover, .nav-right:hover { color: #0056b3; }
+/* --- SCROLL TO TOP BUTTON (EKLENDİ) --- */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: none;
+    box-shadow: var(--shadow);
+    z-index: 3000;
+}
+#scrollTopBtn:hover {
+    background: #0056b3;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ENGINEER<span>ABROAD</span></div>
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="subpage.html">Erasmus Guide</a>
+        <a href="contact.html">Contact</a>
+        <button class="mode-btn" onclick="toggleDarkMode()">🌓 Dark Mode</button>
+        <button class="mode-btn" onclick="toggleLightMode()">☀️ Light Mode</button>
+    </nav>
+</header>
+
+<div id="wrapper">
+<section id="home" class="hero">
+    <h1>Architecture of Travel</h1>
+    <p>A comprehensive Erasmus guide based on real experiences in Poland and across Europe, written from a computer engineering student’s perspective.</p>
+</section>
+
+<div class="container">
+    <h2 class="section-title">About This Guide</h2>
+    <p>This website is a comprehensive guide for Erasmus students, especially those planning to study in Poland. <b>It contains real experiences and practical tips</b> that will help you prepare for your journey. The guide covers everything from visa applications to accommodation and travel experiences across Europe.</p>
+    
+    <p><i>As a computer engineering student who completed an Erasmus program in Poland</i>, I have gathered valuable information that I want to share with future students. This guide is based on my personal experiences and the experiences of my friends who also participated in the Erasmus program.</p>
+    
+    <p>Whether you are planning your first Erasmus experience or looking for tips to make your stay more enjoyable, <b><i>this guide will provide you with the information you need</i></b>. From bureaucratic procedures to cultural experiences, you will find everything you need to know here.</p>
+    
+    <img src="images/yurt.jpeg" alt="Erasmus Experience" class="right" style="max-width: 300px; margin: 20px;">
+    
+    <p>For more information about Erasmus programs, visit <a href="https://erasmus-plus.ec.europa.eu/" target="_blank">Erasmus+ Official Website</a> or check out <a href="https://www.studyineurope.eu/" target="_blank">Study in Europe</a> for general information about studying in Europe.</p>
+</div>
+
+<div id="prep" class="container">
+    <h2 class="section-title">Erasmus Foundations</h2>
+    <div class="category-grid cards">
+        <div class="cat-card card" onclick="openModal('visa')">
+            <h3>📑 Visa & Documents</h3>
+            <p>From D-Type National Visa to health insurance. The bureaucratic algorithm explained step-by-step.</p>
+        </div>
+        <div class="cat-card card" onclick="openModal('housing')">
+            <h3>🏠 Housing Research</h3>
+            <p>Finding safe dorms and apartments in Poland. Avoiding scams and using verified platforms.</p>
+        </div>
+        <div class="cat-card card" onclick="openModal('budgeting')">
+            <h3>💳 Financial Engineering</h3>
+            <p>Managing your grant, using Revolut,wise and saving money with student discounts.</p>
+        </div>
+    </div>
+</div>
+
+<div id="travel" class="container section-light">
+    <h2 class="section-title">City Blueprints</h2>
+    <div class="city-grid">
+        <div class="city-card" onclick="openModal('paris')">
+            <img src="images/paris.PNG" alt="Paris">
+            <div class="city-info"><div class="city-tag">Childhood Dream</div><h3>Paris, France</h3><div class="stars">★★★★☆ 9/10</div></div>
+        </div>
+        <div class="city-card" onclick="openModal('amsterdam')">
+            <img src="images/amsterdam.PNG" alt="Amsterdam">
+            <div class="city-info"><div class="city-tag">Bicycle Capital</div><h3>Amsterdam, Netherlands</h3><div class="stars">★★★★★ 10/10</div></div>
+        </div>
+        <div class="city-card" onclick="openModal('budapest')">
+            <img src="images/budapest.PNG" alt="Budapest">
+            <div class="city-info"><div class="city-tag">Top Favorite</div><h3>Budapest, Hungary</h3><div class="stars">★★★★★ 10/10</div></div>
+        </div>
+        <div class="city-card" onclick="openModal('italy')">
+            <img src="images/italy.PNG" alt="Italy">
+            <div class="city-info"><div class="city-tag">Historical</div><h3>Italy (Rome/Venice)</h3><div class="stars">★★★☆☆ 7/10</div></div>
+        </div>
+        <div class="city-card" onclick="openModal('prague')">
+            <img src="images/prag.PNG" alt="Prague">
+            <div class="city-info"><div class="city-tag">Fairytale</div><h3>Prague, Czechia</h3><div class="stars">★★★★☆ 8/10</div></div>
+        </div>
+        <div class="city-card" onclick="openModal('vienna')">
+            <img src="images/viyana.PNG" alt="Vienna">
+            <div class="city-info"><div class="city-tag">Elegant</div><h3>Vienna, Austria</h3><div class="stars">★★★★☆ 8.5/10</div></div>
+        </div>
+    </div>
+</div>
+
+<a href="#wrapper" class="right" style="margin: 20px; padding: 10px 20px; background: #007BFF; color: white; text-decoration: none; border-radius: 5px;">go to the top of the page</a>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <div class="modal-box" id="modalData">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+    </div>
+</div>
+
+<footer>
+ <p>© <span id="currentDate"></span> Sude Naz Çakmak | Computer Engineering Student & Explorer</p>
+
+</footer>
+<button id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+
+<script>
+const database = {
+    visa: {
+        title: "Visa & Bureaucracy Algorithm",
+        img: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1200&q=80",
+        content: `
+            <div class="guide-section"><p>This guide explains the official procedures for Erasmus students step by step, making the bureaucracy easier to follow.</p></div>
+            
+            <div class="guide-section"><h3>D-Type National Visa</h3>
+            <p>If you’re staying in Poland for more than 90 days, you’ll need a D-Type National Visa. This visa allows legal residence and Schengen travel.</p></div>
+            
+            <div class="guide-section"><h3>Required Documents</h3>
+            <ul>
+                <li>Passport</li>
+                <li>Acceptance Letter from your host university</li>
+                <li>Financial documents / Grant agreement</li>
+                <li>Photo</li>
+                <li>Visa application form</li>
+            </ul></div>
+            
+            <div class="guide-section"><h3>University Registration & Accommodation</h3>
+            <ul>
+                <li>Register at the university and get a student ID</li>
+                <li>Apply for student dorm or private apartment</li>
+            </ul></div>
+            
+            <div class="guide-section"><h3>Health Insurance</h3>
+            <p>Mandatory; Erasmus students must have valid health insurance covering treatments in Poland.</p></div>
+            
+            <div class="guide-section"><h3>Bank Account & Financial Procedures</h3>
+            <p>Some countries require opening a bank account to receive Erasmus grants or scholarships.</p></div>
+            
+            <div class="guide-section"><h3>Other Official Procedures</h3>
+            <ul>
+                <li>Registration confirmation</li>
+                <li>Student ID</li>
+                <li>Local address registration</li>
+                <li>Tax number and other required documents</li>
+            </ul></div>
+            
+            <div class="guide-section"><p>Once all steps are completed, your Erasmus journey officially begins!</p></div>
+        `
+    },
+
+   housing: {
+    title: "Housing & Accommodation",
+    img: "images/yurt.jpeg",
+    content: `
+        <div class="guide-section">
+            <h3>Where to Live?</h3>
+            <p>
+                Dorms are social, apartments give study space.
+                Use verified platforms; never make a payment before signing the contract.
+                At Politechnika University, single and double rooms are available; 
+                you can choose before arrival, and the dorm fee varies accordingly.
+                There are 4 rooms sharing 1 toilet and bathroom, 
+                and a kitchen on each floor.
+            </p>
+        </div>
+    `
+},
+
+    budgeting: {
+        title: "Financial Engineering",
+        img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+        content: `<div class="guide-section"><h3>The Power of Currency: PLN vs. EUR</h3><p>Living in Poland boosts your Euro grant value. Avoid tourist 'Kantors'.</p></div>
+                  <div class="guide-section"><h3>Must-Have Tool: Revolut & Wise</h3><p>Digital banking is essential. Use Pockets to organize rent, food, and travel funds.</p></div>
+                  <div class="guide-section"><h3>The 51% Student Hack</h3><p>Student ID grants 51% discount on trains; travel is cheap and fun.</p></div>`
+    },
+    paris: {
+        title: "Paris: Architecture of Art",
+        img: "images/paris.PNG",
+        content: `<div class="guide-section"><h3>Cultural Experience</h3><p>Paris is more than a city; it's a grid of history. From the Louvre to the narrow streets of Le Marais, every corner is an inspiration. As a student, use your ID for free museum entries!</p></div>
+                  <div class="guide-section"><h3>Must-See Landmarks</h3><p>The Eiffel Tower, Notre Dame Cathedral, and Montmartre are essential. Walking along the Seine at sunset is magical.</p></div>
+                  <div class="guide-section"><h3>Student Tips</h3><p>Use the Metro for fast travel. Buy museum passes in advance to save time and money. Cafés in the Latin Quarter offer affordable student meals.</p></div>`
+    },
+    amsterdam: {
+        title: "Amsterdam: The Logic of Water",
+        img: "images/amsterdam.PNG",
+        content: `<div class="guide-section"><h3>The Bicycle Capital</h3><p>Amsterdam's infrastructure is a masterclass in logistics. Renting a bike is mandatory. Visit Anne Frank House and Van Gogh Museum.</p></div>
+                  <div class="guide-section"><h3>Canals & Architecture</h3><p>Explore the canal rings and 17th-century gabled houses. Take a boat tour for a different perspective.</p></div>
+                  <div class="guide-section"><h3>Student Experience</h3><p>Use the I Amsterdam Card for discounts. Cafés and markets are perfect for affordable meals.</p></div>`
+    },
+    budapest: {
+        title: "Budapest: Pearl of the Danube",
+        img: "images/budapeste.PNG",
+        content: `<div class="guide-section"><h3>My Favorite Destination</h3><p>Budapest offers the best price-to-fun ratio. Budapest is a city where history and student life meet. Walking along the Danube at night, exploring Buda Castle, and enjoying the city’s cafés make it special. For Erasmus students, Budapest is affordable, social, and full of cultural experiences. The city offers unforgettable memories through its architecture, local food, and vibrant atmosphere.</p></div>
+                  <div class="guide-section"><h3>Historical Landmarks</h3><p>Buda Castle, Fisherman's Bastion, Parliament Building. Walk along Danube Promenade for scenic views.</p></div>
+                  <div class="guide-section"><h3>Practical Tips</h3><p>Use Budapest Card for free public transport & discounted museum entries. Thermal baths are cheaper in the morning.</p></div>`
+    },
+    italy: {
+        title: "Italy: A Journey Through Time",
+        img: "images/italy.PNG",
+        content: `<div class="guide-section"><h3>Historical Grandeur</h3><p>Rome's Colosseum & Venice canals are must-see. Buy train tickets early via Trenitalia.</p></div>
+                  <div class="guide-section"><h3>Cultural Experiences</h3><p>Try pizza in Naples, gelato in Florence, espresso in Milan. Museums have free days for students.</p></div>
+                  <div class="guide-section"><h3>Travel Tips</h3><p>Use regional trains for short trips; high-speed trains for long trips. Book early to save money.</p></div>`
+    },
+    prague: {
+        title: "Prague: The Storybook City",
+        img: "images/prag.PNG",
+        content: `<div class="guide-section"><h3>Fairytale Vibes</h3><p>Old Town Square & Charles Bridge feel cinematic. Easy weekend trips from Poland via FlixBus.</p></div>
+                  <div class="guide-section"><h3>Historic Landmarks</h3><p>Prague Castle, St. Vitus Cathedral, Astronomical Clock. Explore hidden alleys for charming cafés.</p></div>
+                  <div class="guide-section"><h3>Budget Tips</h3><p>Public transport is cheap; walking shows architecture. Beer is affordable compared to Western Europe.</p></div>`
+    },
+    vienna: {
+        title: "Vienna: Imperial Elegance",
+        img: "images/viyana.PNG",
+        content: `<div class="guide-section"><h3>Classical Beauty</h3><p>Schönbrunn Palace, Sachertorte in cafés. Clean, safe, majestic city.</p></div>
+                  <div class="guide-section"><h3>Arts & Music</h3><p>Vienna State Opera, Kunsthistorisches Museum, classical concerts. Student tickets available.</p></div>
+                  <div class="guide-section"><h3>Student Tips</h3><p>Public transport is excellent; buy weekly/monthly pass. Cafés and street food offer affordable meals.</p></div>`
+    }
+};
+
+function openModal(key){
+    const data = database[key];
+    const html = `<img src="${data.img}" class="modal-header-img"><h1>${data.title}</h1>${data.content}`;
+    document.getElementById('modalData').innerHTML = html + `<span class="close-modal" onclick="closeModal()">&times;</span>`;
+    document.getElementById('modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+    document.getElementById('modal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+window.addEventListener('keydown',(e)=>{if(e.key==="Escape")closeModal();});
+/* --- SCROLL TO TOP BUTTON JS (EKLENDİ) --- */
+const scrollBtn = document.getElementById("scrollTopBtn");
+
+window.addEventListener("scroll", () => {
+    scrollBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleDarkMode() {
+    document.body.classList.add('dark');
+}
+
+function toggleLightMode() {
+    document.body.classList.remove('dark');
+}
+/* --- OTOMATİK TARİH (EKLENDİ) --- */
+const now = new Date();
+const formattedDate =
+`${now.getFullYear()} / ${String(now.getMonth()+1).padStart(2,'0')} / ${String(now.getDate()).padStart(2,'0')}`;
+
+document.getElementById("currentDate").textContent = formattedDate;
+
+
+</script>
+
+</body>
+</html>
